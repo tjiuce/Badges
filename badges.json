@@ -1,0 +1,376 @@
+{
+  "title": "Tejas' Badges",
+  "categories": [
+    {
+      "name": "GSSoC'26",
+      "badges": [
+        {
+          "src": "Badges/gssoc26contributor.webp",
+          "alt": "Contributor / Mentee"
+        },
+        {
+          "src": "Badges/gssoc26ai.webp",
+          "alt": "AI / Agents Track"
+        }
+      ]
+    },
+    {
+      "name": "HacktoberFest'25",
+      "badges": [
+        {
+          "src": "Badges/hacktoberfest25-0.webp",
+          "alt": "Level 0"
+        }
+      ]
+    },
+    {
+      "name": "GSSoC'25",
+      "badges": [
+        {
+          "src": "Badges/gssoc25.png",
+          "alt": "Project Admin"
+        }
+      ]
+    },
+    {
+      "name": "SSoC'25",
+      "badges": [
+        {
+          "src": "Badges/Contributor_ssoc.png",
+          "alt": "Contributor"
+        }
+      ]
+    },
+    {
+      "name": "Holopin",
+      "badges": [
+        {
+          "src": "Badges/holopinxhacktoberfest5.webp",
+          "alt": "Holopin x HacktoberFest | 5 Badge Club"
+        },
+        {
+          "src": "Badges/holopinxhacktoberfest.webp",
+          "alt": "Holopin x HacktoberFest | 1 Badge Club"
+        },
+        {
+          "src": "Badges/holopin-webdev.webp",
+          "alt": "HoloQuiz Graduate | Web Development"
+        },
+        {
+          "src": "https://assets.holopin.io/eyJidWNrZXQiOiJob2xvcGluLWFzc2V0cyIsImtleSI6ImFzc2V0cy9jbGJ2ZGRhZWE4MTk3MDhsaTdqZ2Y2cHRyIiwiZWRpdHMiOnsicm90YXRlIjpudWxsfX0=",
+          "alt": "Holopin | Life of Pegasaurus"
+        },
+        {
+          "src": "https://assets.holopin.io/eyJidWNrZXQiOiJob2xvcGluLWFzc2V0cyIsImtleSI6ImFzc2V0cy9jbDd0ZDhncDUwMTMyMDlrMHd1OHFlNHg5IiwiZWRpdHMiOnsicm90YXRlIjpudWxsfX0=",
+          "alt": "Holopin | Early Bird Pegasaurus"
+        }
+      ]
+    },
+    {
+      "name": "GitHub",
+      "badges": [
+        {
+          "src": "Badges/16pullRequests.png",
+          "alt": "Pull Shark x2"
+        },
+        {
+          "src": "Badges/github-pull-shark.png",
+          "alt": "Pull Shark"
+        },
+        {
+          "src": "Badges/starstruck.png",
+          "alt": "Starstruck"
+        },
+        {
+          "src": "Badges/galaxy-brain-default.png",
+          "alt": "Galaxy Brain"
+        },
+        {
+          "src": "Badges/github-quickdraw.png",
+          "alt": "Quickdraw"
+        },
+        {
+          "src": "Badges/pairExtraordinaire.png",
+          "alt": "Pair Extraordinaire"
+        },
+        {
+          "src": "Badges/yolo.png",
+          "alt": "YOLO"
+        }
+      ]
+    },
+    {
+      "name": "LeetCode",
+      "badges": [
+        {
+          "src": "Badges/leetcode-2025-50.png",
+          "alt": "50 Days - 2025"
+        },
+        {
+          "src": "Badges/sep_leetcode.png",
+          "alt": "September 2024"
+        },
+        {
+          "src": "Badges/leetCode100days2024.png",
+          "alt": "100 Days - 2024"
+        },
+        {
+          "src": "Badges/leetCodeAugust2024.png",
+          "alt": "August 2024"
+        },
+        {
+          "src": "https://assets.leetcode.com/users/images/99b27168-c5ca-420d-9453-42479b203462_1705823606.379844.png",
+          "alt": "July 2024"
+        },
+        {
+          "src": "Badges/leetcode-2024-50-lg.png",
+          "alt": "50 Days - 2024"
+        },
+        {
+          "src": "Badges/leetcode_SQL.png",
+          "alt": "Top SQL 50"
+        },
+        {
+          "src": "Badges/leetcode-Introduction_to_Pandas_Badge.png",
+          "alt": "Introduction to Pandas"
+        }
+      ]
+    },
+    {
+      "name": "GSSoc'24",
+      "badges": [
+        {
+          "src": "Badges/Git Explorer.png",
+          "alt": "Git Explorer (Extended)"
+        },
+        {
+          "src": "Badges/web3hack.png",
+          "alt": "Web3hack (Extended)"
+        },
+        {
+          "src": "Badges/5.png",
+          "alt": "Champion"
+        },
+        {
+          "src": "Badges/4.png",
+          "alt": "Summit Seeker"
+        },
+        {
+          "src": "Badges/3.png",
+          "alt": "Trailblazer"
+        },
+        {
+          "src": "Badges/2.png",
+          "alt": "Adventurer"
+        },
+        {
+          "src": "Badges/1.png",
+          "alt": "Explorer"
+        }
+      ]
+    },
+    {
+      "name": "HackerRank",
+      "badges": [
+        {
+          "src": "Badges/hackerrank_python_5.png",
+          "alt": "Python 5 Star"
+        },
+        {
+          "src": "Badges/hackerrank_python_4.png",
+          "alt": "Python 4 Star"
+        },
+        {
+          "src": "Badges/python_3star_hackerrank.png",
+          "alt": "Python 3 Star"
+        },
+        {
+          "src": "Badges/hacherrank_python.png",
+          "alt": "Python 2 Star"
+        },
+        {
+          "src": "Badges/hackerrank_python_1.png",
+          "alt": "Python 1 Star"
+        },
+        {
+          "src": "Badges/hackerrank_sql1.png",
+          "alt": "SQL 1 Star"
+        }
+      ]
+    },
+    {
+      "name": "Kaggle",
+      "badges": [
+        {
+          "src": "Badges/pythonCoder.svg",
+          "alt": "Python Coder"
+        },
+        {
+          "src": "Badges/codeUploader.svg",
+          "alt": "Code Uploader"
+        },
+        {
+          "src": "Badges/datasetCreator.svg",
+          "alt": "Dataset Creator"
+        },
+        {
+          "src": "Badges/datasetDocumenter.svg",
+          "alt": "Dataset Documentor"
+        },
+        {
+          "src": "Badges/datasetTagger.svg",
+          "alt": "Dataset Tagger"
+        },
+        {
+          "src": "Badges/vampire.svg",
+          "alt": "Vampire"
+        }
+      ]
+    },
+    {
+      "name": "Google For Developers",
+      "badges": [
+        {
+          "src": "Badges/io.svg",
+          "alt": "Google I/O 2026 - Remote Attendee"
+        },
+        {
+          "src": "Badges/nvidia.svg",
+          "alt": "Google Cloud & NVIDIA community member"
+        },
+        {
+          "src": "Badges/codewiki.svg",
+          "alt": "Code Wiki"
+        },
+        {
+          "src": "Badges/firebaseStudio.svg",
+          "alt": "Firebase Studio Developer Community"
+        },
+        {
+          "src": "Badges/gemini.svg",
+          "alt": "Gemini Enterprise Agent Ready"
+        },
+        {
+          "src": "Badges/googleCloud.svg",
+          "alt": "Google Cloud Innovator"
+        },
+        {
+          "src": "Badges/googleMaps.svg",
+          "alt": "Google Maps Platform Innovators"
+        },
+        {
+          "src": "Badges/premium.svg",
+          "alt": "Firebase Data Google Developer Program premium tier"
+        },
+        {
+          "src": "Badges/devtooluser.svg",
+          "alt": "Dev Tools User"
+        },
+        {
+          "src": "Badges/gdgcmember.svg",
+          "alt": "Google Developer Group on Campus member"
+        },
+        {
+          "src": "Badges/gdev-created_profile.svg",
+          "alt": "Joined the Google Developer Program"
+        },
+        {
+          "src": "Badges/firebase.svg",
+          "alt": "Firebase Data Connect Private Preview Program Badge"
+        },
+        {
+          "src": "Badges/gdprogram.svg",
+          "alt": "Joined the Google Developer Program"
+        }
+      ]
+    },
+    {
+      "name": "HacktoberFest'24",
+      "badges": [
+        {
+          "src": "Badges/level0-hacktoberfest.webp",
+          "alt": "Level 0"
+        },
+        {
+          "src": "Badges/level1.webp",
+          "alt": "Level 1"
+        },
+        {
+          "src": "Badges/level2.webp",
+          "alt": "Level 2"
+        },
+        {
+          "src": "Badges/level3.webp",
+          "alt": "Level 3"
+        },
+        {
+          "src": "Badges/level4.webp",
+          "alt": "Level 4"
+        }
+      ]
+    },
+    {
+      "name": "GWoB'24",
+      "badges": [
+        {
+          "src": "Badges/gwob4.png",
+          "alt": "The Future of Decentralization"
+        },
+        {
+          "src": "Badges/gwob3.png",
+          "alt": "The Future of Decentralization"
+        },
+        {
+          "src": "Badges/gwob2.png",
+          "alt": "Join Us"
+        },
+        {
+          "src": "Badges/gwob1.png",
+          "alt": "Contributor"
+        }
+      ]
+    },
+    {
+      "name": "Infosys Springboard",
+      "badges": [
+        {
+          "src": "Badges/ace.png",
+          "alt": "Ace"
+        },
+        {
+          "src": "Badges/warrior.png",
+          "alt": "Warrior"
+        },
+        {
+          "src": "Badges/duelist.png",
+          "alt": "The Duelist"
+        },
+        {
+          "src": "Badges/fledging.png",
+          "alt": "The Fledging"
+        }
+      ]
+    },
+    {
+      "name": "Other",
+      "badges": [
+        {
+          "src": "Badges/github-foundations.svg",
+          "alt": "Microsoft Learn | GitHub Foundations"
+        },
+        {
+          "src": "Badges/AI_TextSummariser.png",
+          "alt": "Postman AI Text Summariser Project"
+        },
+        {
+          "src": "Badges/Postman White.png",
+          "alt": "Postman API Fundamentals Student Expert"
+        },
+        {
+          "src": "Badges/self_starter_hashnode.png",
+          "alt": "Hashnode | Self Starter"
+        }
+      ]
+    }
+  ]
+}

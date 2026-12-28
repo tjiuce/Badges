@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configure · Tejas' Badges</title>
+    <link rel="icon" type="image/x-icon" href="../Badges/holopinxhacktoberfest.webp">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <!-- Password Lock Screen -->
+    <section id="authGate" class="auth-gate" aria-label="Password required">
+        <div class="auth-card">
+            <div class="auth-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <h1 class="auth-title">Restricted Area</h1>
+            <p class="auth-subtitle">Enter password to access badge configuration.</p>
+            <form id="authForm" class="auth-form" autocomplete="off">
+                <div>
+                    <label class="field-label" for="authPasswordInput">Password</label>
+                    <input id="authPasswordInput" type="password" class="field-input" placeholder="Enter password" required autofocus>
+                </div>
+                <div id="authError" class="auth-error" role="alert"></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Configure</button>
+            </form>
+            <p class="auth-note">Note: Static GitHub Pages checks run in the browser. Replace <code>CONFIG_PASSWORD_HASH</code> in <code>config/config.js</code> before publishing.</p>
+        </div>
+    </section>
+
+    <div id="authProtected" class="auth-protected hidden">
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="../" class="brand">
+                <span class="brand-prompt" aria-hidden="true">&gt;<span class="brand-cursor">_</span></span>
+                <span class="brand-text">
+                    <span id="siteTitle" class="brand-title">Tejas' Badges</span>
+                    <span id="brandMeta" class="brand-meta">Configure collection</span>
+                </span>
+            </a>
+
+            <div class="panel-actions">
+                <nav class="nav-tabs" aria-label="Primary">
+                    <a href="../" class="nav-tab">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                        Collection
+                    </a>
+                    <a href="./" class="nav-tab active" aria-current="page">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+                        </svg>
+                        Configure
+                        <span id="navDraftDot" class="draft-dot" title="Unsaved local changes"></span>
+                    </a>
+                </nav>
+                <button id="lockBtn" type="button" class="btn btn-sm" title="Lock configure page">Lock</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <datalist id="existingCategoriesList"></datalist>
+
+        <div class="config-grid">
+            <!-- Sync / Export Panel -->
+            <section class="panel" aria-label="Sync and export">
+                <div class="sync-bar">
+                    <div class="sync-status">
+                        <span id="syncDot" class="status-dot"></span>
+                        <div>
+                            <strong id="syncStatusTitle">Synced with badges.json</strong>
+                            <div id="syncStatusDesc" class="panel-subtitle">Changes made here preview instantly in Collection. Save to repo folder or download to update <code>badges.json</code>.</div>
+                        </div>
+                    </div>
+                    <div class="panel-actions">
+                        <button id="saveFolderBtn" type="button" class="btn btn-primary btn-sm" title="Write badges.json and new image files directly to your local Badges repo folder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            Save to Repo Folder
+                        </button>
+                        <button id="downloadJsonBtn" type="button" class="btn btn-sm">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download badges.json
+                        </button>
+                        <button id="downloadImagesBtn" type="button" class="btn btn-warning btn-sm" style="display:none;">
+                            Download New Images (<span id="pendingImgCount">0</span>)
+                        </button>
+                        <button id="copyJsonBtn" type="button" class="btn btn-sm">Copy JSON</button>
+                        <button id="resetDraftBtn" type="button" class="btn btn-danger btn-sm" style="display:none;">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Drag & Drop Upload Panel -->
+            <section class="panel" aria-labelledby="uploadTitle">
+                <div class="panel-header">
+                    <div>
+                        <h1 id="uploadTitle" class="panel-title">Add Badges</h1>
+                        <p class="panel-subtitle">Drag and drop multiple badge images. Existing categories receive new badges on the <strong>left side</strong> of the row; new category names create a new row automatically.</p>
+                    </div>
+                </div>
+
+                <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop badge images here or click to browse">
+                    <input id="fileInput" type="file" accept="image/*,.svg,.webp,.png,.jpg,.jpeg,.gif" multiple hidden>
+                    <div class="dropzone-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <div class="dropzone-title">Drop badge images here, or click to browse</div>
+                    <div class="dropzone-hint">Supports multiple PNG, SVG, WebP, JPG, or GIF files at once</div>
+                </div>
+
+                <form id="urlAddForm" class="url-add-row">
+                    <div>
+                        <label class="field-label" for="urlSrcInput">Or add badge by URL / path</label>
+                        <input id="urlSrcInput" type="text" class="field-input" placeholder="https://… or Badges/example.png" required>
+                    </div>
+                    <div>
+                        <label class="field-label" for="urlAltInput">Badge name</label>
+                        <input id="urlAltInput" type="text" class="field-input" placeholder="e.g. Pull Shark x3" required>
+                    </div>
+                    <div>
+                        <label class="field-label" for="urlCatInput">Category (existing or new)</label>
+                        <input id="urlCatInput" type="text" class="field-input" list="existingCategoriesList" placeholder="e.g. GitHub" required>
+                    </div>
+                    <button type="submit" class="btn btn-sm" style="align-self:end;height:34px;">Add URL Badge</button>
+                </form>
+
+                <div id="queueSection" class="queue-section hidden">
+                    <div class="queue-toolbar">
+                        <div class="stats-pill">
+                            <strong id="queueCount">0</strong> queued for upload
+                        </div>
+                        <div class="bulk-assign">
+                            <input id="bulkCategoryInput" type="text" class="field-input" list="existingCategoriesList" placeholder="Set category for all…">
+                            <button id="applyBulkCategoryBtn" type="button" class="btn btn-sm">Apply to all</button>
+                            <button id="clearQueueBtn" type="button" class="btn btn-ghost btn-sm">Clear queue</button>
+                        </div>
+                    </div>
+
+                    <div id="queueList" class="queue-list"></div>
+
+                    <div class="queue-footer">
+                        <span id="queueSummaryHint" class="panel-subtitle" style="margin-right:auto;"></span>
+                        <button id="commitQueueBtn" type="button" class="btn btn-primary">Add to Collection</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manage Existing Categories & Badges -->
+            <section class="panel" aria-labelledby="manageTitle">
+                <div class="panel-header">
+                    <div>
+                        <h2 id="manageTitle" class="panel-title">Manage Categories &amp; Badges</h2>
+                        <p class="panel-subtitle">Drag badges to reorder within a row, edit names or categories, or reorder/rename entire categories.</p>
+                    </div>
+                    <div class="panel-actions">
+                        <input id="newCategoryInput" type="text" class="field-input" placeholder="New category name…" style="width:190px;height:30px;">
+                        <button id="addEmptyCategoryBtn" type="button" class="btn btn-sm">Add Category</button>
+                    </div>
+                </div>
+
+                <div id="managerList" class="manager-list"></div>
+            </section>
+
+            <!-- Raw JSON Editor -->
+            <section class="panel">
+                <details class="json-details">
+                    <summary>
+                        <span>Raw <code>badges.json</code></span>
+                        <span class="panel-subtitle" style="font-weight:400;">Click to inspect or paste JSON</span>
+                    </summary>
+                    <div class="json-details-body">
+                        <textarea id="rawJsonTextarea" class="json-textarea" spellcheck="false" aria-label="Raw badges.json editor"></textarea>
+                        <div class="queue-footer">
+                            <button id="applyRawJsonBtn" type="button" class="btn btn-primary btn-sm">Apply JSON Changes</button>
+                        </div>
+                    </div>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <!-- Edit Badge Modal -->
+    <div id="editBadgeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal-card" style="max-width:420px;">
+            <button id="editModalClose" type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <h2 id="editModalTitle" class="panel-title" style="text-align:left;">Edit Badge</h2>
+            <form id="editBadgeForm" class="edit-form">
+                <div>
+                    <label class="field-label" for="editBadgeAlt">Badge name (alt text)</label>
+                    <input id="editBadgeAlt" type="text" class="field-input" required>
+                </div>
+                <div>
+                    <label class="field-label" for="editBadgeSrc">Image path or URL</label>
+                    <input id="editBadgeSrc" type="text" class="field-input" required>
+                </div>
+                <div>
+                    <label class="field-label" for="editBadgeCategory">Category (moves badge to left side if changed)</label>
+                    <input id="editBadgeCategory" type="text" class="field-input" list="existingCategoriesList" required>
+                </div>
+                <div class="queue-footer" style="margin-top:6px;">
+                    <button id="editModalCancel" type="button" class="btn btn-sm">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Save Badge</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <script src="../badge-store.js"></script>
+    <script src="config.js"></script>
+</body>
+
+</html>

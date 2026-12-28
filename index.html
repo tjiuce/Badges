@@ -4,350 +4,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tejas' Coding Badges</title>
+    <title>Tejas' Badges</title>
     <link rel="icon" type="image/x-icon" href="Badges/holopinxhacktoberfest.webp">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-        }
-
-        #cursor {
-            position: fixed;
-            font-size: 25px;
-            color: rgb(0, 255, 0);
-            text-shadow: 0 0 10px #11ff00;
-            z-index: 10;
-            margin-left: 10px;
-            margin-top: 10px;
-        }
-
-        ::-webkit-scrollbar {
-            width: 4px;
-            height: 4px;
-        }
-
-        ::-webkit-scrollbar-track {
-            box-shadow: inset 0 0 5px rgba(128, 128, 128, 0.504);
-            border-radius: 2px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(140, 140, 140, 0.693);
-            border-radius: 10px;
-        }
-
-        body {
-            background-color: rgba(0, 0, 0, 0.877);
-            color: #a3a3a3;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
-
-        .title {
-            font-size: 27px;
-            font-weight: 600;
-            text-align: center;
-            color: #ffffff;
-            background-color: #00000048;
-            backdrop-filter: blur(2px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            padding: 10px;
-            z-index: 20;
-            box-shadow: 0 0 20px rgb(0, 0, 0);
-            border-bottom: 1px solid rgba(128, 128, 128, 0.236);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            overflow-x: auto;
-            margin-top: 80px;
-            margin-left: 20px;
-            margin-right: 20px;
-            margin-bottom: 20px;
-            filter: drop-shadow(0 0 10px rgb(0, 0, 0));
-        }
-
-        tr {
-            color: #ffffff;
-            background-color: #2d2d2d6d;
-            backdrop-filter: blur(2px);
-        }
-
-        th,
-        td {
-            border: 1px solid #7070703f;
-            padding: 8px;
-            text-align: center;
-            max-width: 50px;
-            word-break: break-word;
-        }
-
-        .badgeType {
-            max-width: min-content;
-        }
-
-        .small {
-            max-width: 100px;
-            white-space: pre-wrap;
-            word-break: break-word
-        }
-
-        img {
-            display: block;
-            margin: 0 auto;
-            width: 50px;
-            height: 50px;
-            transition-duration: 0.4s;
-            filter: drop-shadow(0 0 10px rgb(0, 0, 0));
-        }
-
-        .badgeImage:hover {
-            scale: 1.1;
-            filter: drop-shadow(0 0 10px rgb(0, 0, 0)) drop-shadow(0 0 2px rgb(0, 0, 0)) drop-shadow(0 0 2px rgb(0, 0, 0));
-        }
-
-        .scrollable-table {
-            overflow-x: auto;
-            display: block;
-            white-space: nowrap;
-        }
-
-        .small {
-            font-size: 10px;
-        }
-
-        .badgeImage {
-            height: 50px;
-            width: 50px;
-        }
-
-        /* Modal styling */
-        .modal {
-            display: none;
-            /* Hidden by default */
-            position: fixed;
-            z-index: 100;
-            left: 0;
-            top: 0;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(3px);
-        }
-
-        /* Modal Content */
-        .modal-content {
-            margin-top: 45vh;
-            transform: translate(0%, -60%);
-            display: block;
-            width: 50vh;
-            height: 50vh;
-            max-width: 700px;
-        }
-
-        /* Close button */
-        .close {
-            position: absolute;
-            top: 15px;
-            right: 35px;
-            color: #fff;
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        /* Caption styling */
-        #caption {
-            display: none;
-            text-align: center;
-            padding: 30px;
-            color: #ffffff;
-            font-size: 20px;
-            z-index: 150;
-            margin-top: -200px;
-        }
-
-        @media screen and (max-width: 830px) {
-            .badgeImage {
-                height: 50px;
-                width: 50px;
-            }
-
-            .modal-content {
-                height: 70vw;
-                width: 70vw;
-            }
-
-            #caption {
-                margin-top: -100px;
-                font-size: 15px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <div id="cursor"></div>
-    <p id="coding-badges" class="title">Tejas' Badges</p>
-    <div class="scrollable-table">
-        <table>
-            <tbody>
-                <tr>
-                    <td class="badgeType">GSSoC'26</td>
-                    <td><img class="badgeImage" src='Badges/gssoc26contributor.webp' alt="Contributor / Mentee"></td>
-                    <td><img class="badgeImage" src='Badges/gssoc26ai.webp' alt="AI / Agents Track"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">HacktoberFest'25</td>
-                    <td><img class="badgeImage" src='Badges/hacktoberfest25-0.webp' alt="Level 0"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">GSSoC'25</td>
-                    <td><img class="badgeImage" src='Badges/gssoc25.png' alt="Project Admin"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">SSoC'25</td>
-                    <td><img class="badgeImage" src='Badges/Contributor_ssoc.png' alt="Contributor"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">Holopin</td>
-                    <td><img class="badgeImage" src='Badges/holopinxhacktoberfest5.webp'
-                            alt="Holopin x HacktoberFest | 5 Badge Club"></td>
-                    <td><img class="badgeImage" src='Badges/holopinxhacktoberfest.webp'
-                            alt="Holopin x HacktoberFest  | 1 Badge Club"></td>
-                    <td><img class="badgeImage" src='Badges/holopin-webdev.webp'
-                            alt="HoloQuiz Graduate | Web Development"></td>
-                    <td><img class="badgeImage"
-                            src='https://assets.holopin.io/eyJidWNrZXQiOiJob2xvcGluLWFzc2V0cyIsImtleSI6ImFzc2V0cy9jbGJ2ZGRhZWE4MTk3MDhsaTdqZ2Y2cHRyIiwiZWRpdHMiOnsicm90YXRlIjpudWxsfX0='
-                            alt="Holopin | Life of Pegasaurus"></td>
-                    <td><img class="badgeImage"
-                            src='https://assets.holopin.io/eyJidWNrZXQiOiJob2xvcGluLWFzc2V0cyIsImtleSI6ImFzc2V0cy9jbDd0ZDhncDUwMTMyMDlrMHd1OHFlNHg5IiwiZWRpdHMiOnsicm90YXRlIjpudWxsfX0='
-                            alt="Holopin | Early Bird Pegasaurus"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">GitHub</td>
-                    <td><img class="badgeImage" src='Badges/16pullRequests.png' alt="Pull Shark x2"></td>
-                    <td><img class="badgeImage" src='Badges/github-pull-shark.png' alt="Pull Shark"></td>
-                    <td><img class="badgeImage" src='Badges/starstruck.png' alt="Starstruck"></td>
-                    <td><img class="badgeImage" src='Badges/galaxy-brain-default.png' alt="Galaxy Brain"></td>
-                    <td><img class="badgeImage" src='Badges/github-quickdraw.png' alt="Quickdraw"></td>
-                    <td><img class="badgeImage" src='Badges/pairExtraordinaire.png' alt="Pair Extraordinaire"></td>
-                    <td><img class="badgeImage" src='Badges/yolo.png' alt="YOLO"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">LeetCode</td>
-                    <td><img class="badgeImage" src='Badges/leetcode-2025-50.png' alt="50 Days - 2025"></td>
-                    <td><img class="badgeImage" src='Badges/sep_leetcode.png' alt="September 2024"></td>
-                    <td><img class="badgeImage" src='Badges/leetCode100days2024.png' alt="100 Days - 2024"></td>
-                    <td><img class="badgeImage" src='Badges/leetCodeAugust2024.png' alt="August 2024"></td>
-                    <td><img class="badgeImage"
-                            src='https://assets.leetcode.com/users/images/99b27168-c5ca-420d-9453-42479b203462_1705823606.379844.png'
-                            alt="July 2024"></td>
-                    <td><img class="badgeImage" src='Badges/leetcode-2024-50-lg.png' alt="50 Days - 2024"></td>
-                    <td><img class="badgeImage" src='Badges/leetcode_SQL.png' alt="Top SQL 50"></td>
-                    <td><img class="badgeImage" src='Badges/leetcode-Introduction_to_Pandas_Badge.png'
-                            alt="Introduction to Pandas"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">GSSoc'24</td>
-                    <td><img class="badgeImage" src='Badges/Git Explorer.png' alt="Git Explorer (Extended)"></td>
-                    <td><img class="badgeImage" src='Badges/web3hack.png' alt="Web3hack (Extended)"></td>
-                    <td><img class="badgeImage" src='Badges/5.png' alt="Champion"></td>
-                    <td><img class="badgeImage" src='Badges/4.png' alt="Summit Seeker"></td>
-                    <td><img class="badgeImage" src='Badges/3.png' alt="Trailblazer"></td>
-                    <td><img class="badgeImage" src='Badges/2.png' alt="Adventurer"></td>
-                    <td><img class="badgeImage" src='Badges/1.png' alt="Explorer"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">HackerRank</td>
-                    <td><img class="badgeImage" src='Badges/hackerrank_python_5.png' alt="Python 5 Star"></td>
-                    <td><img class="badgeImage" src='Badges/hackerrank_python_4.png' alt="Python 4 Star"></td>
-                    <td><img class="badgeImage" src='Badges/python_3star_hackerrank.png' alt="Python 3 Star"></td>
-                    <td><img class="badgeImage" src='Badges/hacherrank_python.png' alt="Python 2 Star"></td>
-                    <td><img class="badgeImage" src='Badges/hackerrank_python_1.png' alt="Python 1 Star"></td>
-                    <td><img class="badgeImage" src='Badges/hackerrank_sql1.png' alt="SQL 1 Star"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">Kaggle</td>
-                    <td><img class="badgeImage" src='Badges/pythonCoder.svg' alt="Python Coder"></td>
-                    <td><img class="badgeImage" src='Badges/codeUploader.svg' alt="Code Uploader"></td>
-                    <td><img class="badgeImage" src='Badges/datasetCreator.svg' alt="Dataset Creator"></td>
-                    <td><img class="badgeImage" src='Badges/datasetDocumenter.svg' alt="Dataset Documentor"></td>
-                    <td><img class="badgeImage" src='Badges/datasetTagger.svg' alt="Dataset Tagger"></td>
-                    <td><img class="badgeImage" src='Badges/vampire.svg' alt="Vampire"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">Google For Developers</td>
-                    <td><img class="badgeImage" src='Badges/io.svg' alt="Google I/O 2026 - Remote Attendee"></td>
-                    <td><img class="badgeImage" src='Badges/nvidia.svg' alt="Google Cloud & NVIDIA community member">
-                    </td>
-                    <td><img class="badgeImage" src='Badges/codewiki.svg' alt="Code Wiki"></td>
-                    <td><img class="badgeImage" src='Badges/firebaseStudio.svg'
-                            alt="Firebase Studio Developer Community"></td>
-                    <td><img class="badgeImage" src='Badges/gemini.svg' alt="Gemini Enterprise Agent Ready"></td>
-                    <td><img class="badgeImage" src='Badges/googleCloud.svg' alt="Google Cloud Innovator">
-                    </td>
-                    <td><img class="badgeImage" src='Badges/googleMaps.svg' alt="Google Maps Platform Innovators"></td>
-                    <td><img class="badgeImage" src='Badges/premium.svg'
-                            alt="Firebase Data Google Developer Program premium tier"></td>
-                    <td><img class="badgeImage" src='Badges/devtooluser.svg' alt="Dev Tools User"></td>
-                    <td><img class="badgeImage" src='Badges/gdgcmember.svg'
-                            alt="Google Developer Group on Campus member"></td>
-                    <td><img class="badgeImage" src='Badges/gdev-created_profile.svg'
-                            alt="Joined the Google Developer Program"></td>
-                    <td><img class="badgeImage" src='Badges/firebase.svg'
-                            alt="Firebase Data Connect Private Preview Program Badge"></td>
-                    <td><img class="badgeImage" src='Badges/gdprogram.svg' alt="Joined the Google Developer Program">
-                    </td>
-                </tr>
-                <tr>
-                    <td class="badgeType">HacktoberFest'24</td>
-                    <td><img class="badgeImage" src='Badges/level0-hacktoberfest.webp' alt="Level 0"></td>
-                    <td><img class="badgeImage" src='Badges/level1.webp' alt="Level 1"></td>
-                    <td><img class="badgeImage" src='Badges/level2.webp' alt="Level 2"></td>
-                    <td><img class="badgeImage" src='Badges/level3.webp' alt="Level 3"></td>
-                    <td><img class="badgeImage" src='Badges/level4.webp' alt="Level 4"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">GWoB'24</td>
-                    <td><img class="badgeImage" src='Badges/gwob4.png' alt="The Future of Decentralization"></td>
-                    <td><img class="badgeImage" src='Badges/gwob3.png' alt="The Future of Decentralization"></td>
-                    <td><img class="badgeImage" src='Badges/gwob2.png' alt="Join Us"></td>
-                    <td><img class="badgeImage" src='Badges/gwob1.png' alt="Contributor"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">Infosys Springboard</td>
-                    <td><img class="badgeImage" src='Badges/ace.png' alt="Ace"></td>
-                    <td><img class="badgeImage" src='Badges/warrior.png' alt="Warrior"></td>
-                    <td><img class="badgeImage" src='Badges/duelist.png' alt="The Duelist"></td>
-                    <td><img class="badgeImage" src='Badges/fledging.png' alt="The Fledging"></td>
-                </tr>
-                <tr>
-                    <td class="badgeType">Other</td>
-                    <td><img class="badgeImage" src='Badges/github-foundations.svg'
-                            alt="Microsoft Learn | GitHub Foundations"></td>
-                    <td><img class="badgeImage" src='Badges/AI_TextSummariser.png'
-                            alt="Postman AI Text Summariser Project"></td>
-                    <td><img class="badgeImage" src='Badges/Postman White.png'
-                            alt="Postman API Fundamentals Student Expert"></td>
-                    <td><img class="badgeImage" src='Badges/self_starter_hashnode.png' alt="Hashnode | Self Starter">
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="./" class="brand">
+                <span class="brand-prompt" aria-hidden="true">&gt;<span class="brand-cursor">_</span></span>
+                <span class="brand-text">
+                    <span id="siteTitle" class="brand-title">Tejas' Badges</span>
+                    <span id="brandMeta" class="brand-meta">Loading collection…</span>
+                </span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="draftBanner" class="status-banner hidden" role="status">
+            <div class="status-banner-text">
+                <span class="status-dot dirty"></span>
+                <span>Showing local preview changes. Export or save to update <code>badges.json</code>.</span>
+            </div>
+            <div class="status-banner-actions">
+                <button id="discardDraftBtn" type="button" class="btn btn-ghost btn-sm">Reset to badges.json</button>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input id="searchInput" type="search" class="search-input" placeholder="Search badges or categories…"
+                    aria-label="Search badges or categories" autocomplete="off">
+                <button id="searchClear" type="button" class="search-clear" aria-label="Clear search">&times;</button>
+            </div>
+
+            <div class="toolbar-actions">
+                <button id="toggleAllBtn" type="button" class="btn btn-sm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="m7 15 5 5 5-5"></path>
+                        <path d="m7 9 5-5 5 5"></path>
+                    </svg>
+                    <span>Expand all</span>
+                </button>
+            </div>
+        </div>
+
+        <section id="collectionList" class="collection-list" aria-live="polite"></section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="badgeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalCaption">
+        <div class="modal-card">
+            <button id="modalClose" type="button" class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-stage">
+                <img id="modalImage" class="modal-image" src="" alt="">
+            </div>
+            <div id="modalCategory" class="modal-category"></div>
+            <h2 id="modalCaption" class="modal-caption"></h2>
+            <div class="modal-nav">
+                <button id="modalPrev" type="button" class="btn btn-sm" aria-label="Previous badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="m15 18-6-6 6-6"></path>
+                    </svg>
+                    Prev
+                </button>
+                <span id="modalCounter" class="modal-counter"></span>
+                <button id="modalNext" type="button" class="btn btn-sm" aria-label="Next badge">
+                    Next
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
     </div>
-    <!-- Modal Structure -->
-    <div id="badgeModal" class="modal">
-        <span class="close">&times;</span>
-        <img class="modal-content" id="modalImage">
-        <div id="caption" class="caption"></div>
-    </div>
+
+    <script src="badge-store.js"></script>
     <script src="script.js"></script>
 </body>
 

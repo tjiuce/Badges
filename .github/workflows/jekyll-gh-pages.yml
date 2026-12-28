@@ -35,6 +35,33 @@ jobs:
         with:
           source: ./
           destination: ./_site
+      - name: Inject config password hash
+        env:
+          CONFIG_PWD: ${{ secrets.pwd }}
+        run: |
+          python3 - <<'EOF'
+          import hashlib, os, re, sys
+          pwd = os.environ.get("CONFIG_PWD", "")
+          if not pwd:
+              print("Error: GitHub secret 'pwd' is not set.", file=sys.stderr)
+              sys.exit(1)
+          digest = hashlib.sha256(pwd.encode("utf-8")).hexdigest()
+          path = "_site/config/config.js"
+          with open(path, "r", encoding="utf-8") as f:
+              src = f.read()
+          updated, count = re.subn(
+              r"const CONFIG_PASSWORD_HASH = '[0-9a-f]*';",
+              f"const CONFIG_PASSWORD_HASH = '{digest}';",
+              src,
+              count=1,
+          )
+          if count != 1:
+              print("Error: CONFIG_PASSWORD_HASH not found in " + path, file=sys.stderr)
+              sys.exit(1)
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(updated)
+          print("Injected SHA-256 hash into " + path)
+          EOF
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
