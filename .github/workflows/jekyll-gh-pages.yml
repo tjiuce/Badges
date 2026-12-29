@@ -30,11 +30,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Build with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./
-          destination: ./_site
       - name: Inject config password hash
         env:
           CONFIG_PWD: ${{ secrets.pwd }}
@@ -46,7 +41,7 @@ jobs:
               print("Error: GitHub secret 'pwd' is not set.", file=sys.stderr)
               sys.exit(1)
           digest = hashlib.sha256(pwd.encode("utf-8")).hexdigest()
-          path = "_site/config/config.js"
+          path = "config/config.js"
           with open(path, "r", encoding="utf-8") as f:
               src = f.read()
           updated, count = re.subn(
@@ -62,6 +57,11 @@ jobs:
               f.write(updated)
           print("Injected SHA-256 hash into " + path)
           EOF
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
