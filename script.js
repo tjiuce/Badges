@@ -297,13 +297,7 @@
         targetRx: 0,
         targetRy: 0,
         targetGx: 50,
-        targetGy: 35,
-        curRx: 0,
-        curRy: 0,
-        curGx: 50,
-        curGy: 35,
-        raf: 0,
-        lastTime: 0
+        targetGy: 35
     };
 
     // Modal preview spring state
@@ -316,6 +310,16 @@
         lastTime: 0
     };
 
+    function setModalBadgeMask(src) {
+        if (!modalStageEl) return;
+        if (!src) {
+            modalStageEl.style.setProperty('--badge-mask', 'none');
+            return;
+        }
+        const safeSrc = src.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/[\r\n]/g, '');
+        modalStageEl.style.setProperty('--badge-mask', `url("${safeSrc}")`);
+    }
+
     function applyStageVars(s) {
         if (!modalStageEl) return;
         modalStageEl.style.setProperty('--rx', `${s.rx.toFixed(2)}deg`);
@@ -323,6 +327,8 @@
         modalStageEl.style.setProperty('--gx', `${s.gx.toFixed(2)}%`);
         modalStageEl.style.setProperty('--gy', `${s.gy.toFixed(2)}%`);
         modalStageEl.style.setProperty('--sh-x', `${(-s.ry * 0.9).toFixed(2)}px`);
+        const shineX = -20 + s.ry * 5.2 - s.rx * 4.4;
+        modalStageEl.style.setProperty('--shine-x', `${shineX.toFixed(2)}%`);
     }
 
     function setStageTarget(rx, ry, gx, gy) {
@@ -388,43 +394,7 @@
         }
     }
 
-    // Gyroscope / DeviceOrientation handler for phone tilt & motion
-    function stepGyro(now) {
-        gyro.raf = 0;
-        const dt = gyro.lastTime ? Math.min(0.05, (now - gyro.lastTime) / 1000) : 0.016;
-        gyro.lastTime = now;
-        const k = 1 - Math.exp(-dt * 9);
-
-        gyro.curRx += (gyro.targetRx - gyro.curRx) * k;
-        gyro.curRy += (gyro.targetRy - gyro.curRy) * k;
-        gyro.curGx += (gyro.targetGx - gyro.curGx) * k;
-        gyro.curGy += (gyro.targetGy - gyro.curGy) * k;
-
-        if (collectionListEl && !modalEl.classList.contains('open')) {
-            collectionListEl.style.setProperty('--gyro-rx', `${gyro.curRx.toFixed(2)}deg`);
-            collectionListEl.style.setProperty('--gyro-ry', `${gyro.curRy.toFixed(2)}deg`);
-            collectionListEl.style.setProperty('--gyro-gx', `${gyro.curGx.toFixed(1)}%`);
-            collectionListEl.style.setProperty('--gyro-gy', `${gyro.curGy.toFixed(1)}%`);
-        }
-
-        const settled =
-            Math.abs(gyro.targetRx - gyro.curRx) < 0.04 &&
-            Math.abs(gyro.targetRy - gyro.curRy) < 0.04 &&
-            Math.abs(gyro.targetGx - gyro.curGx) < 0.1 &&
-            Math.abs(gyro.targetGy - gyro.curGy) < 0.1;
-
-        if (settled) {
-            gyro.curRx = gyro.targetRx;
-            gyro.curRy = gyro.targetRy;
-            gyro.curGx = gyro.targetGx;
-            gyro.curGy = gyro.targetGy;
-            gyro.lastTime = 0;
-            return;
-        }
-
-        gyro.raf = requestAnimationFrame(stepGyro);
-    }
-
+    // Gyroscope / DeviceOrientation handler for phone tilt & motion (preview modal)
     function handleDeviceOrientation(e) {
         if (e.beta === null || e.gamma === null) return;
 
@@ -449,7 +419,6 @@
 
         if (!gyro.active && (Math.abs(rx) > 0.25 || Math.abs(ry) > 0.25)) {
             gyro.active = true;
-            collectionListEl.classList.add('gyro-active');
         }
 
         if (!gyro.active) return;
@@ -459,12 +428,7 @@
         gyro.targetGx = gx;
         gyro.targetGy = gy;
 
-        if (!modalEl.classList.contains('open')) {
-            if (!gyro.raf) {
-                gyro.lastTime = 0;
-                gyro.raf = requestAnimationFrame(stepGyro);
-            }
-        } else if (!stage.hovering) {
+        if (modalEl.classList.contains('open') && !stage.hovering) {
             const idle = getStageIdleTarget();
             setStageTarget(idle.rx, idle.ry, idle.gx, idle.gy);
         }
@@ -512,6 +476,7 @@
 
         modalImageEl.src = badge.src;
         modalImageEl.alt = badge.alt;
+        setModalBadgeMask(badge.src);
         modalCategoryEl.textContent = badge.category;
         modalCaptionEl.textContent = badge.alt;
         modalCounterEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(state.flatBadges.length).padStart(2, '0')}`;
@@ -520,6 +485,10 @@
         if (gyro.active) {
             gyro.baseBeta = null;
             gyro.baseGamma = null;
+            gyro.targetRx = 0;
+            gyro.targetRy = 0;
+            gyro.targetGx = REST.gx;
+            gyro.targetGy = REST.gy;
         }
         stage.hovering = false;
         stage.rect = null;
@@ -660,144 +629,6 @@
         BadgeStore.showToast('Reset to badges.json', 'success');
         await init();
     });
-
-    // Smooth damped 3D tilt for grid tiles (desktop mouse pointer)
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
-    if (finePointer) {
-        let activeTile = null;
-        let activeTileRect = null;
-        const tileSprings = new Map();
-        let tileLoopRaf = 0;
-        let tileLoopLast = 0;
-
-        function ensureTileState(tile) {
-            let st = tileSprings.get(tile);
-            if (!st) {
-                st = { cur: { ...REST }, tgt: { ...REST }, active: false };
-                tileSprings.set(tile, st);
-            }
-            return st;
-        }
-
-        function applyTileVars(tile, s) {
-            tile.style.setProperty('--rx', `${s.rx.toFixed(2)}deg`);
-            tile.style.setProperty('--ry', `${s.ry.toFixed(2)}deg`);
-            tile.style.setProperty('--gx', `${s.gx.toFixed(1)}%`);
-            tile.style.setProperty('--gy', `${s.gy.toFixed(1)}%`);
-        }
-
-        function stepTiles(now) {
-            tileLoopRaf = 0;
-            const dt = tileLoopLast ? Math.min(0.05, (now - tileLoopLast) / 1000) : 0.016;
-            tileLoopLast = now;
-
-            for (const [tile, st] of tileSprings.entries()) {
-                const speed = st.active ? 20 : 8;
-                const k = 1 - Math.exp(-dt * speed);
-                const c = st.cur;
-                const t = st.tgt;
-
-                c.rx += (t.rx - c.rx) * k;
-                c.ry += (t.ry - c.ry) * k;
-                c.gx += (t.gx - c.gx) * k;
-                c.gy += (t.gy - c.gy) * k;
-
-                const settled =
-                    Math.abs(t.rx - c.rx) < 0.04 &&
-                    Math.abs(t.ry - c.ry) < 0.04 &&
-                    Math.abs(t.gx - c.gx) < 0.1 &&
-                    Math.abs(t.gy - c.gy) < 0.1;
-
-                if (settled) {
-                    c.rx = t.rx;
-                    c.ry = t.ry;
-                    c.gx = t.gx;
-                    c.gy = t.gy;
-                    applyTileVars(tile, c);
-                    if (!st.active) {
-                        tileSprings.delete(tile);
-                    }
-                } else {
-                    applyTileVars(tile, c);
-                }
-            }
-
-            if (tileSprings.size > 0) {
-                tileLoopRaf = requestAnimationFrame(stepTiles);
-            } else {
-                tileLoopLast = 0;
-            }
-        }
-
-        function startTileLoop() {
-            if (!tileLoopRaf) {
-                tileLoopLast = 0;
-                tileLoopRaf = requestAnimationFrame(stepTiles);
-            }
-        }
-
-        function releaseTile(tile) {
-            if (!tile) return;
-            const st = ensureTileState(tile);
-            st.active = false;
-            st.tgt.rx = REST.rx;
-            st.tgt.ry = REST.ry;
-            st.tgt.gx = REST.gx;
-            st.tgt.gy = REST.gy;
-            startTileLoop();
-        }
-
-        function activateTile(tile) {
-            if (activeTile === tile) return;
-            releaseTile(activeTile);
-            activeTile = tile;
-            activeTileRect = tile.getBoundingClientRect();
-            const st = ensureTileState(tile);
-            st.active = true;
-            startTileLoop();
-        }
-
-        collectionListEl.addEventListener('pointerover', (e) => {
-            if (e.pointerType !== 'mouse') return;
-            const tile = e.target.closest('.badge-tile');
-            if (tile) activateTile(tile);
-        }, { passive: true });
-
-        collectionListEl.addEventListener('pointermove', (e) => {
-            if (e.pointerType !== 'mouse') return;
-            const tile = e.target.closest('.badge-tile');
-            if (!tile) {
-                if (activeTile) {
-                    releaseTile(activeTile);
-                    activeTile = null;
-                    activeTileRect = null;
-                }
-                return;
-            }
-            if (activeTile !== tile || !activeTileRect) {
-                activateTile(tile);
-            }
-            const px = clamp((e.clientX - activeTileRect.left) / activeTileRect.width, 0, 1);
-            const py = clamp((e.clientY - activeTileRect.top) / activeTileRect.height, 0, 1);
-            const st = ensureTileState(tile);
-            st.active = true;
-            st.tgt.rx = (0.5 - py) * 18;
-            st.tgt.ry = (px - 0.5) * 18;
-            st.tgt.gx = px * 100;
-            st.tgt.gy = py * 100;
-            startTileLoop();
-        }, { passive: true });
-
-        collectionListEl.addEventListener('pointerleave', () => {
-            releaseTile(activeTile);
-            activeTile = null;
-            activeTileRect = null;
-        });
-
-        window.addEventListener('scroll', () => {
-            activeTileRect = null;
-        }, { passive: true });
-    }
 
     let resizeRaf = null;
     window.addEventListener('resize', () => {
